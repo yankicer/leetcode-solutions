@@ -1,6 +1,9 @@
 set -e
 cd ~/leetcode-solutions
 if [ -n "$1" ]; then
+  pbpaste | head -5
+  read -p "Save this as $1? (y/n) " answer
+  [ "$answer" = "y" ] || exit 1
   pbpaste > "$1"
   echo "Saved $1"
 fi
